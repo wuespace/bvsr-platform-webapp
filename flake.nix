@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
-    bun2nix.url = "github:nix-community/bun2nix";
+    bun2nix.url = "github:Eleocraft/bun2nix";
   };
 
   outputs = { self, nixpkgs, flake-utils, bun2nix }:

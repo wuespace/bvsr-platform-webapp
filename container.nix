@@ -3,7 +3,7 @@
   lib,
   dockerTools,
   site,
-  name ? "test-website",
+  name ? "bvsr-webapp",
   tag ? "latest",
   port ? "3000",
   ...

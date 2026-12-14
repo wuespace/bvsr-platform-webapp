@@ -5,7 +5,7 @@
   lib,
   makeWrapper,
   bun,
-  pname ? "test-website",
+  pname ? "bvsr-webapp",
   version ? "0.0.1",
   ...
 }:

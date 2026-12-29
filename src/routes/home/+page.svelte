@@ -1,6 +1,7 @@
 <script lang="ts">
+  import { enhance } from '$app/forms';
   import type { PageProps } from './$types';
-  let { data }: PageProps = $props();
+  let { data, form }: PageProps = $props();
 </script>
 
 <div class="content-div">
@@ -13,18 +14,30 @@
     Your email is {data.profile.email}
   </p>
 
-  {#if data.is_admin}
-    <a href="/admin" class="button">Admin Panel</a>
-  {/if}
+  <form method="POST" action="?/logout" use:enhance>
+    <button>Logout</button>
+
+    {#if data.is_admin}
+      <a href="/admin" class="button">Admin Panel</a>
+    {/if}
+
+    {#if form?.error}
+      <p class="error">
+        Error while trying to log out: {form.message}
+      </p>
+    {/if}
+  </form>
 </div>
 
 <style>
-  .button {
+  .button,
+  button {
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: 110%;
     letter-spacing: 0.03em;
     color: var(--color-bg);
+    background-image: none;
     background-color: var(--color-accent);
     border: 2px solid var(--color-accent);
     border-radius: 0.3rem;
@@ -34,8 +47,16 @@
       background-color 0.2s ease,
       color 0.2s ease;
   }
-  .button:hover {
+
+  .button:hover,
+  button:hover {
     background-color: transparent;
     color: var(--color-accent);
+  }
+
+  .error {
+    margin: 0;
+    font-size: 100%;
+    color: var(--color-error);
   }
 </style>

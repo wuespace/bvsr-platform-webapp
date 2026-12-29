@@ -67,6 +67,7 @@
     padding: 0.6rem 0.75rem;
     transition: border-color 0.2s ease;
   }
+
   input:focus {
     outline: none;
     border-color: var(--color-link-accent);
@@ -87,10 +88,12 @@
       background-color 0.2s ease,
       color 0.2s ease;
   }
+
   button:hover {
     background-color: transparent;
     color: var(--color-accent);
   }
+
   button:focus-visible {
     outline: 2px solid var(--color-link-accent);
     outline-offset: 2px;

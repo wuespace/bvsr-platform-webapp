@@ -1,4 +1,3 @@
-
 <div class="content-div">
   <h1>This is only a test app</h1>
   <p>
@@ -6,7 +5,7 @@
   </p>
 
   <p>
-    You can sign in <a href="/login">here</a>
+    You can sign in <a href="/auth/login">here</a>
   </p>
 </div>
 

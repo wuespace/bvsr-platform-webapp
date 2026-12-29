@@ -1,9 +1,8 @@
-
 export interface Session {
-  token?: string,
+  token?: string;
 }
 
-const store = new Map<string, Session>;
+const store = new Map<string, Session>();
 
 export function getSession(id: string | undefined): Session | undefined {
   if (!id) {
@@ -15,6 +14,12 @@ export function getSession(id: string | undefined): Session | undefined {
 
 export function setSession(id: string | undefined, session: Session) {
   if (id) {
-    store.set(id, session)
+    store.set(id, session);
   }
+}
+
+export function createSession(token: string) {
+  const id = crypto.randomUUID();
+  setSession(id, { token });
+  return id;
 }

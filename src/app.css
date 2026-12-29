@@ -19,6 +19,8 @@
 
   /* Accents */
   --color-accent: #F9A877;
+  --color-error: #F38BA8;
+  --color-success: #96E0ED;
 
   /* Surfaces / lines */
   --color-rule: white;

@@ -1,16 +1,17 @@
 import { getSession } from '#lib/sessions.ts';
 import { z } from 'zod';
-
-const API_HOST = 'https://api.bvsr27.dev';
+import { API_URL } from './config';
 
 const ERROR_SCHEMA = z.object({ code: z.string(), message: z.string() });
 type Error = z.infer<typeof ERROR_SCHEMA>;
 
 type RequestResult<S extends z.ZodType> =
-  | { ok: true; value: z.infer<S> }
-  | { ok: false; error: Error }
+  { ok: true; value: z.infer<S> } | { ok: false; error: Error };
 
-const Ok = <S extends z.ZodType>(value: z.infer<S>): RequestResult<S> => ({ ok: true, value });
+const Ok = <S extends z.ZodType>(value: z.infer<S>): RequestResult<S> => ({
+  ok: true,
+  value,
+});
 const Err = (error: Error): RequestResult<never> => ({ ok: false, error });
 
 async function api_request<S extends z.ZodType>(
@@ -18,7 +19,7 @@ async function api_request<S extends z.ZodType>(
   schema: S,
   init: RequestInit,
 ): Promise<RequestResult<S>> {
-  const endpoint = API_HOST + relativeUrl;
+  const endpoint = API_URL + relativeUrl;
 
   const res = await fetch(endpoint, init);
 
@@ -35,12 +36,11 @@ export async function get<S extends z.ZodType>(
   schema: S,
   sid?: string,
 ): Promise<RequestResult<S>> {
-
   const token = getSession(sid)?.token;
 
   const init = {
     method: 'GET',
-    ...(token ? { headers: { Authorization: `Bearer ${token}`}} : {})
+    ...(token ? { headers: { Authorization: `Bearer ${token}` } } : {}),
   };
 
   return await api_request(relativeUrl, schema, init);
@@ -49,17 +49,16 @@ export async function get<S extends z.ZodType>(
 export async function post<S extends z.ZodType>(
   relativeUrl: string,
   schema: S,
-  body: BodyInit,
+  body?: BodyInit,
   sid?: string,
 ): Promise<RequestResult<S>> {
-
   const token = getSession(sid)?.token;
 
   const init = {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {})
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     body,
   };

@@ -2,28 +2,32 @@
   import { enhance } from '$app/forms';
 
   import type { PageProps } from './$types';
-	let { form }: PageProps = $props();
+  let { form }: PageProps = $props();
 </script>
 
 <div class="content-div">
   <form method="POST" action="?/login_oidc" use:enhance>
-  	<button>Log in via SSO</button>
+    <button>Log in via SSO</button>
+    {#if form?.oidc_error}<p class="error">
+        Error while trying to log in: {form.message}
+      </p>{/if}
   </form>
-  
-  <form method="POST" action="?/login_local" use:enhance>
-  	<label>
-  		Email
-  		<input name="email" type="email">
-  	</label>
-    {#if form}<p class="error">Error while trying to log in {form.message}</p>{/if}
-    <br/>
-  	<label>
-  		Password
-  		<input name="password" type="password">
-  	</label>
-    <br/>
-  	<button>Log in as guest</button>
 
+  <form method="POST" action="?/login_local" use:enhance>
+    <label>
+      Email
+      <input name="email" type="email" />
+    </label>
+    <br />
+    <label>
+      Password
+      <input name="password" type="password" />
+    </label>
+    <br />
+    <button>Log in as guest</button>
+    {#if form?.local_error}<p class="error">
+        Error while trying to log in: {form.message}
+      </p>{/if}
   </form>
 </div>
 
@@ -79,7 +83,9 @@
     border-radius: 0.3rem;
     padding: 0.6rem 1.2rem;
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
   }
   button:hover {
     background-color: transparent;
@@ -93,6 +99,6 @@
   .error {
     margin: 0;
     font-size: 100%;
-    color: #F38BA8;
+    color: var(--color-error);
   }
 </style>

@@ -27,10 +27,10 @@
   <form method="POST" action="?/delete_token" use:enhance>
     {#each data.token_list as token}
       <label>
-        ID: {token.token_id}
-        created_at: {token.created_at}
-        expires_at: {token.expires_at}
-        <button name="token_id" value="token.token_id">Delete</button>
+        <mark>ID:</mark>{token.token_id}
+        <mark>Created at:</mark>{token.created_at}
+        <mark>Expires at:</mark>{token.expires_at}
+        <button name="token_id" value={token.token_id}>Delete</button>
       </label>
       <br />
     {/each}

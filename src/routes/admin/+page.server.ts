@@ -58,10 +58,12 @@ export const actions = {
       return fail(400, { delete_error: true, message: 'Missing form field' });
     }
 
+    const body = JSON.stringify({ token_id });
+
     const deleteTokenResponse = await post(
       '/auth/local/register/tokens/delete',
       z.null(),
-      undefined,
+      body,
       sid,
     );
 

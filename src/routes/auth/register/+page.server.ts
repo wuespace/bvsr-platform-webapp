@@ -31,6 +31,6 @@ export const actions = {
       });
     }
 
-    redirect(303, '/auth/login');
+    redirect(303, '/auth/external');
   },
 } satisfies Actions;

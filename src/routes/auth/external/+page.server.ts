@@ -27,7 +27,7 @@ export const actions = {
     if (!localLoginResponse.ok) {
       return fail(400, {
         local_error: true,
-        message: localLoginResponse.error.message,
+        message: localLoginResponse.error,
       });
     }
 

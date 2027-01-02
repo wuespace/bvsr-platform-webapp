@@ -27,7 +27,7 @@ export const actions = {
     if (!registerResponse.ok) {
       return fail(400, {
         error: true,
-        message: registerResponse.error.message,
+        message: registerResponse.error,
       });
     }
 

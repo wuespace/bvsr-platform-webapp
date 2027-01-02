@@ -2,17 +2,14 @@ import { getSession } from '#lib/sessions.ts';
 import { z } from 'zod';
 import { API_URL } from './config';
 
-const ERROR_SCHEMA = z.object({ code: z.string(), message: z.string() });
-type Error = z.infer<typeof ERROR_SCHEMA>;
-
 type RequestResult<S extends z.ZodType> =
-  { ok: true; value: z.infer<S> } | { ok: false; error: Error };
+  { ok: true; value: z.infer<S> } | { ok: false; status: number, error: string };
 
 const Ok = <S extends z.ZodType>(value: z.infer<S>): RequestResult<S> => ({
   ok: true,
   value,
 });
-const Err = (error: Error): RequestResult<never> => ({ ok: false, error });
+const Err = (status: number, error: string): RequestResult<never> => ({ ok: false, status, error });
 
 async function api_request<S extends z.ZodType>(
   relativeUrl: string,
@@ -26,8 +23,7 @@ async function api_request<S extends z.ZodType>(
   if (res.ok) {
     return Ok(schema.parse(await res.json()));
   } else {
-    const resObj = z.object({ error: ERROR_SCHEMA }).parse(await res.json());
-    return Err(resObj.error);
+    return Err(res.status, await res.text());
   }
 }
 

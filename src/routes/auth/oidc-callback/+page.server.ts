@@ -20,7 +20,7 @@ export async function load({ url, cookies }: PageServerLoadEvent) {
   );
 
   if (!oidcCallbackResponse.ok) {
-    error(400, oidcCallbackResponse.error.message);
+    error(oidcCallbackResponse.status, oidcCallbackResponse.error);
   }
 
   // Create new session

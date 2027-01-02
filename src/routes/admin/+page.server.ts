@@ -22,7 +22,7 @@ export async function load({ cookies }: PageServerLoadEvent) {
   );
 
   if (!tokenListResponse.ok) {
-    error(400, tokenListResponse.error.message);
+    error(tokenListResponse.status, tokenListResponse.error);
   }
 
   return { token_list: tokenListResponse.value };
@@ -42,7 +42,7 @@ export const actions = {
     if (!createTokenResponse.ok) {
       return fail(400, {
         create_error: true,
-        message: createTokenResponse.error.message,
+        message: createTokenResponse.error,
       });
     }
 
@@ -70,7 +70,7 @@ export const actions = {
     if (!deleteTokenResponse.ok) {
       return fail(400, {
         delete_error: true,
-        message: deleteTokenResponse.error.message,
+        message: deleteTokenResponse.error,
       });
     }
 

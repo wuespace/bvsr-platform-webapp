@@ -16,7 +16,7 @@ export async function load({ cookies }: PageServerLoadEvent) {
   const adminResponse = await get('/profile/admin', z.null(), sid);
 
   if (!profileResponse.ok) {
-    error(400, profileResponse.error.message);
+    error(profileResponse.status, profileResponse.error);
   }
 
   return { profile: profileResponse.value, is_admin: adminResponse.ok };
@@ -31,7 +31,7 @@ export const actions = {
     if (!logoutResponse.ok) {
       return fail(400, {
         error: true,
-        message: logoutResponse.error.message,
+        message: logoutResponse.error,
       });
     }
 

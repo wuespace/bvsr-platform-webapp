@@ -21,7 +21,7 @@ export const actions = {
     if (!oidcLoginResponse.ok) {
       return fail(400, {
         oidc_error: true,
-        message: oidcLoginResponse.error.message,
+        message: oidcLoginResponse.error,
       });
     }
 

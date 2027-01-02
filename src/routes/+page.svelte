@@ -7,7 +7,7 @@
   <section class="hero">
     <img src={logo} class="logo" alt="" />
     <h1>BVSR Conference</h1>
-    <p class="date">Würzburg · 6–9 May 2027</p>
+    <p class="date">Würzburg · 6–9 May</p>
     <p class="tagline">
       Student spaceflight groups from across Germany, together in Würzburg.
     </p>
